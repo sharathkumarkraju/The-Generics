@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookstore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <section>
+        <div class=" container-fluid top-rotator">
+            <div class="container position-relative">
+                <div class="rot-btn rot-prev" aria-label="Previous" role="button"><i class="bi bi-chevron-left"></i>
+                </div>
+                <div class="rotator-inner">
+                    <ul class="rotator-list" id="rotatorList">
+                        <li class="rotator-item">Shop Our Holiday Gift Guide</li>
+                        <li class="rotator-item">Pick Up in Store: Ready in Two Hours</li>
+                        <li class="rotator-item">Free Shipping on Orders of $50 or More</li>
+                        <li class="rotator-item">Join B&amp;N Premium Membership Today</li>
+                    </ul>
+                </div>
+                <div class="rot-btn rot-next" aria-label="Next" role="button"><i class="bi bi-chevron-right"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container-fluid rhf-utility-bar py-2">
+            <div class="container d-flex justify-content-between align-items-center flex-wrap">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center" href="https://stores.barnesandnoble.com/">
+                            <i class="bi bi-geo-alt me-1"></i>Stores &amp; Events|
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Membership |</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">B&amp;N Reads Blog|</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Podcast|</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Sweepstakes|</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Gift Cards|</a>
+                    </li>
+                </ul>
+
+
+                <ul class="nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" role="button"
+                            data-bs-toggle="dropdown">
+                            <i class="bi bi-person me-1"></i>My Account</a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#">Sign In</a></li>
+                            <li><a class="dropdown-item" href="#">Create Account</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Manage Account</a></li>
+                            <li><a class="dropdown-item" href="#">Order Status</a></li>
+                            <li><a class="dropdown-item" haref="#">Digital Library</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link d-flex align-items-center" href="#">|
+                            <i class="bi bi-heart me-1"></i>Wishlist
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <header class="site-header">
+            <div class="container">
+                <div class="row align-items-center py-3">
+
+                    <!-- LOGO -->
+                    <div class="col-md-2 col-6 d-flex align-items-center">
+                        <div class="logo">Baners & Nobels</div>
+                    </div>
+
+                    <!-- SEARCH BAR -->
+                    <div class="col-md-7 d-none d-md-flex align-items-center border-collapse search-container">
+                        <form class="search-row d-flex align-items-center  overflow-hidden w-200">
+                            <select class="form-btn br-light" style="max-width:80px;">
+                                <option>All</option>
+                                <option class="bg-white">Books</option>
+                                <option class="bg-white">Children's Books</option>
+                                <option class="bg-white">Textbooks</option>
+                                <option class="bg-white">eBooks</option>
+                                <option class="bg-white">Toys & Games</option>
+                                <option class="bg-white">Music</option>
+                                <option class="bg-white">Movies & TV</option>
+                                <option class="bg-white">Collectibles</option>
+                            </select>
+                            <input type="text" class=" search-input" placeholder="Search books...">
+                            <button type="submit" class="search-btn">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </form>
+                    </div>
+                    <!-- CART -->
+                    <div class="col-md-3 col-6 d-flex justify-content-end align-items-center">
+                        <a href="#" class="text-decoration-none text-muted d-flex align-items-center gap-2">
+                            <i class="bi bi-cart" style="font-size:1.5rem; color:#0b4b6f;"></i>
+                            <span class="d-none d-md-inline">Cart (0)</span>
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- CATEGORY NAVIGATION -->
+                <nav class="category-nav d-flex pt-2 pb-3">
+                    <ul class="nav overflow-auto" style="white-space: nowrap; text-transform:capitalize;">
+                        <li class="nav-item"><a class="nav-link" href="#">Books</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Children's Books</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Textbooks</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">eBooks</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Toys & Games</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Music</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Movies & TV</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Collectibles</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <section class=" banner my-12 " style="margin-left:20px; margin-right:20px;">
+            <img src="https://dispatch.barnesandnoble.com/content/dam/ccr/global/global-nav-banner/2025/08/31280_GlobalNav_Membership_12_00_24.jpg"
+                width="100%" height="70%" alt="membership banner">
+
+        </section>
+    </section>
+    <section class="text-center my-4 hero">
+        <img src="https://dispatch.barnesandnoble.com/content/dam/ccr/homepage/daily/2025/10/02/1433_BB_HGG25_Product_Oct25.jpg"
+            width="100%" height="auto" alt="hero image">
+    </section>
+
+    <section class="container my-4">
+        <div class="d-flex justify-content-between align-items-center mb-3 ">
+            <h3>Bestsellers</h3>
+            <a href="#" class="text-decoration-none fw-semibold">See All</a>
+        </div>
+
+        <div class="scroll-wrapper position-relative">
+            <button class="scroll-btn left"><i class="bi bi-chevron-left"></i></button>
+            <div class="horizontal-scroll">
+                <div class="book-card">
+                    <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9798889661115_p0_v1%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                        alt="Book">
+                    <h6 class="book-title">Mona's Eyes</h6>
+                    <p class="author">Thomas Schlesser</p>
+                    <div class="stars">★★★★★</div>
+                </div>
+                <div class="book-card">
+                    <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781464257872_p0_v3%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                        alt="Book">
+                    <h6 class="book-title">Murder at Holly House</h6>
+                    <p class="author">Denzil Meyrick</p>
+                    <div class="stars">★★★★☆</div>
+                </div>
+
+                <div class="book-card">
+                    <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781538774229_p0_v10%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                        alt="Book">
+                    <h6 class="book-title">Brimstone</h6>
+                    <p class="author">Callie Hart</p>
+                    <div class="stars">★★★★☆</div>
+                </div>
+
+                <div class="book-card">
+                    <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781419782695_p0_v7%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                        alt="Book">
+                    <h6 class="book-title">Partypooper</h6>
+                    <p class="author">Jeff Kinney</p>
+                    <div class="stars">★★★★★</div>
+                </div>
+
+                <div class="book-card">
+                    <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781464257872_p0_v3%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                        alt="Book">
+                    <h6 class="book-title">Murder at Holly House</h6>
+                    <p class="author">Denzil Meyrick</p>
+                    <div class="stars">★★★★☆</div>
+                </div>
+
+                <div class="book-card">
+                    <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781538774229_p0_v10%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                        alt="Book">
+                    <h6 class="book-title">Brimstone</h6>
+                    <p class="author">Callie Hart</p>
+                    <div class="stars">★★★★☆</div>
+                </div>
+
+                <div class="book-card">
+                    <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781419782695_p0_v7%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                        alt="Book">
+                    <h6 class="book-title">Partypooper</h6>
+                    <p class="author">Jeff Kinney</p>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+
+        <button class="scroll-btn left"><i class="bi bi-chevron-right"></i></button>
+        </div>
+    </section>
+
+    <section class="container">
+        <img class="signature-img"
+            src="https://dispatch.barnesandnoble.com/content/dam/ccr/bnstores/books/hero/2025/1681_SKB_TailoredRealities_12_09_25.jpg"
+            alt="membership banner">
+
+    </section>
+
+    <section class="container my-4 " style="margin:auto; max-width:1300px;">
+        <div class="d-flex justify-content-between align-items-center mb-3 ">
+            <h3>Signed & Special Edition</h3>
+            <a href="#" class="text-decoration-none fw-semibold">See All</a>
+        </div>
+
+        <div class="horizontal-scroll">
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9798217181476_p0_v1%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title text-center">My Beloved: A Mitford Novel</h6>
+                <p class="author text-center">Jan karon</p>
+                <div class="stars">★★★★★</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9780063486164_p0_v2%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title align-items-center">Twice (Signed Book)</h6>
+                <p class="author align-items-center">Mitch Albon</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781682816370_p0_v1%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Assiatatn to the Villain </h6>
+                <p class="author">Callie Hart</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9780063468184_p0_v2%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Partypooper</h6>
+                <p class="author">Jeff Kinney</p>
+                <div class="stars">★★★★★</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9798217190829_p0_v1%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Murder at Holly House</h6>
+                <p class="author">Denzil Meyrick</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781538774229_p0_v10%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Brimstone</h6>
+                <p class="author">Callie Hart</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781419782695_p0_v7%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Partypooper</h6>
+                <p class="author">Jeff Kinney</p>
+                <div class="stars">★★★★★</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="promo-center my-5">
+        <div class="horizontal-scroll">
+            <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B600%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&source=url%5Bhttps://dispatch.barnesandnoble.com/content/dam/ccr/BNApp/PromoCarousel/2025/11/1689_PCS_BOTY_Winners_Nov_Dec25.jpg%5D&scale=options%5Blimit%5D,size%5B600x10000%5D&sink=format%5Bwebp%5D"
+                class="scroll-img" alt="hero image">
+            <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B600%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&source=url%5Bhttps://dispatch.barnesandnoble.com/content/dam/ccr/homepage/daily/2025/10/02/1556_PCS_HGG25_Paperbacks_Phase1.jpg%5D&scale=options%5Blimit%5D,size%5B600x10000%5D&sink=format%5Bwebp%5D"
+                class="scroll-img" alt="hero image">
+            <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B600%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&source=url%5Bhttps://dispatch.barnesandnoble.com/content/dam/ccr/homepage/daily/2025/12/02/2064_PCS_HardcoverBestsellers_12_02_25.jpg%5D&scale=options%5Blimit%5D,size%5B600x10000%5D&sink=format%5Bwebp%5D"
+                class="scroll-img" alt="hero image">
+        </div>
+    </section>
+
+    <section class="container my-4 " style="margin:auto; max-width:1300px;">
+        <div class="d-flex justify-content-between align-items-center mb-3 ">
+            <h3>Our Best Fiction Books</h3>
+            <a href="#" class="text-decoration-none fw-semibold">See All</a>
+        </div>
+
+        <div class="horizontal-scroll">
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9798889661115_p0_v6%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title text-center">My Beloved: A Mitford Novel</h6>
+                <p class="author text-center">Jan karon</p>
+                <div class="stars">★★★★★</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9780593418925_p0_v6%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title align-items-center">Twice (Signed Book)</h6>
+                <p class="author align-items-center">Mitch Albon</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9780593798430_p0_v17%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Assiatatn to the Villain </h6>
+                <p class="author">Callie Hart</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9780593995112_p0_v13%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Partypooper</h6>
+                <p class="author">Jeff Kinney</p>
+                <div class="stars">★★★★★</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9798217190829_p0_v1%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Murder at Holly House</h6>
+                <p class="author">Denzil Meyrick</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781538774229_p0_v10%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Brimstone</h6>
+                <p class="author">Callie Hart</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781419782695_p0_v7%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Partypooper</h6>
+                <p class="author">Jeff Kinney</p>
+                <div class="stars">★★★★★</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <img class="signature-img md-bottom-20 mt-bottom-20"
+            src="https://dispatch.barnesandnoble.com/content/dam/ccr/bnstores/giftcards/hero/2025/1705_SKB_HolidayGiftCardOffer_Nov25.jpg"
+            alt="membership banner">
+
+    </section>
+
+    <section class="promo-center my-5">
+        <div class="horizontal-scroll">
+            <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B600%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&source=url%5Bhttps://dispatch.barnesandnoble.com/content/dam/ccr/holiday/2025/pcs/p2/1539_PCS_HGG25_BeautifulGiftBooks_Oct25.jpg%5D&scale=options%5Blimit%5D,size%5B600x10000%5D&sink=format%5Bwebp%5D"
+                class="scroll-img" alt="hero image">
+            <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B600%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&source=url%5Bhttps://dispatch.barnesandnoble.com/content/dam/ccr/holiday/2025/pcs/1433_PCS_HGG25_SFF_Oct25.jpg%5D&scale=options%5Blimit%5D,size%5B600x10000%5D&sink=format%5Bwebp%5D"
+                class="scroll-img" alt="hero image">
+            <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B600%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&source=url%5Bhttps://dispatch.barnesandnoble.com/content/dam/ccr/holiday/2025/pcs/1433_PCS_HGG25_Fiction_Oct25.jpg%5D&scale=options%5Blimit%5D,size%5B600x10000%5D&sink=format%5Bwebp%5D"
+                class="scroll-img" alt="hero image">
+        </div>
+    </section>
+
+    <section class="container my-4 " style="margin:auto; max-width:1300px;">
+        <div class="d-flex justify-content-between align-items-center mb-3 ">
+            <h3>Our Best Nonfiction Books</h3>
+            <a href="#" class="text-decoration-none fw-semibold">See All</a>
+        </div>
+
+        <div class="horizontal-scroll">
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9798218777920_p0_v1%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title text-center">My Beloved: A Mitford Novel</h6>
+                <p class="author text-center">Jan karon</p>
+                <div class="stars">★★★★★</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781401971366_p0_v10%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title align-items-center">Twice (Signed Book)</h6>
+                <p class="author align-items-center">Mitch Albon</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9798893310726_p0_v29%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Assiatatn to the Villain </h6>
+                <p class="author">Callie Hart</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9780593296967_p0_v4%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Partypooper</h6>
+                <p class="author">Jeff Kinney</p>
+                <div class="stars">★★★★★</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9798217190829_p0_v1%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Murder at Holly House</h6>
+                <p class="author">Denzil Meyrick</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781538774229_p0_v10%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Brimstone</h6>
+                <p class="author">Callie Hart</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781419782695_p0_v7%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Partypooper</h6>
+                <p class="author">Jeff Kinney</p>
+                <div class="stars">★★★★★</div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <img class="signature-img md-bottom-20 mt-bottom-20"
+            src="https://dispatch.barnesandnoble.com/content/dam/ccr/holiday/2025/skb/1433_SKB_HGG25_Nonfiction_Oct25b.jpg"
+            alt="membership banner">
+
+    </section>
+
+    <section class="promo-center my-5">
+        <div class="horizontal-scroll">
+            <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B600%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&source=url%5Bhttps://dispatch.barnesandnoble.com/content/dam/ccr/holiday/2025/pcs/1433_PCS_HGG25_Puzzles_Oct25.jpg%5D&scale=options%5Blimit%5D,size%5B600x10000%5D&sink=format%5Bwebp%5D"
+                class="scroll-img" alt="hero image">
+            <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B600%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&source=url%5Bhttps://dispatch.barnesandnoble.com/content/dam/ccr/BNApp/PromoCarousel/2025/11/1992_PCS_SelectLegoSets_12_01_25.jpg%5D&scale=options%5Blimit%5D,size%5B600x10000%5D&sink=format%5Bwebp%5D"
+                class="scroll-img" alt="hero image">
+            <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B600%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&source=url%5Bhttps://dispatch.barnesandnoble.com/content/dam/ccr/holiday/2025/pcs/p2/1539_PCS_HGG25_ToysGames_Oct25.jpg%5D&scale=options%5Blimit%5D,size%5B600x10000%5D&sink=format%5Bwebp%5D"
+                class="scroll-img" alt="hero image">
+        </div>
+    </section>
+
+    <section class="container my-4 " style="margin:auto; max-width:1300px;">
+        <div class="d-flex justify-content-between align-items-center mb-3 ">
+            <h3>The PaperBacks Of the Year: Up to 25% off</h3>
+            <a href="#" class="text-decoration-none fw-semibold">See All</a>
+        </div>
+
+        <div class="horizontal-scroll">
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9798217181476_p0_v1%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title text-center">My Beloved: A Mitford Novel</h6>
+                <p class="author text-center">Jan karon</p>
+                <div class="stars">★★★★★</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9780063486164_p0_v2%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title align-items-center">Twice (Signed Book)</h6>
+                <p class="author align-items-center">Mitch Albon</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781682816370_p0_v1%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Assiatatn to the Villain </h6>
+                <p class="author">Callie Hart</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9780063468184_p0_v2%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Partypooper</h6>
+                <p class="author">Jeff Kinney</p>
+                <div class="stars">★★★★★</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9798217190829_p0_v1%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Murder at Holly House</h6>
+                <p class="author">Denzil Meyrick</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781538774229_p0_v10%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Brimstone</h6>
+                <p class="author">Callie Hart</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781419782695_p0_v7%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Partypooper</h6>
+                <p class="author">Jeff Kinney</p>
+                <div class="stars">★★★★★</div>
+            </div>
+        </div>
+    </section>
+    <section>
+        <img class="signature-img md-bottom-20 mt-bottom-20"
+            src="https://dispatch.barnesandnoble.com/content/dam/ccr/homepage/daily/2025/12/09/1858_SKB_PercyJackson_Season2_12_09_25r2.jpg"
+            alt="membership banner">
+
+    </section>
+
+    <section class="promo-center my-5">
+        <div class="horizontal-scroll">
+            <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B600%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&source=url%5Bhttps://dispatch.barnesandnoble.com/content/dam/ccr/BNApp/PromoCarousel/2025/10/1549_PCS_PWP_LittlestYak_Nov25.jpg%5D&scale=options%5Blimit%5D,size%5B600x10000%5D&sink=format%5Bwebp%5D"
+                class="scroll-img" alt="hero image">
+            <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B600%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&source=url%5Bhttps://dispatch.barnesandnoble.com/content/dam/ccr/BNApp/PromoCarousel/2025/11/1710_PCS_WhoHQ_BOGO_11_21_Nov25_r2.jpg%5D&scale=options%5Blimit%5D,size%5B600x10000%5D&sink=format%5Bwebp%5D"
+                class="scroll-img" alt="hero image">
+            <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B600%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&source=url%5Bhttps://dispatch.barnesandnoble.com/content/dam/ccr/BNApp/PromoCarousel/2025/11/1708_PCS_DrSeuss_11_14_25.jpg%5D&scale=options%5Blimit%5D,size%5B600x10000%5D&sink=format%5Bwebp%5D"
+                class="scroll-img" alt="hero image">
+        </div>
+    </section>
+    <!--  -->
+    <section class="container my-4 " style="margin:auto; max-width:1300px;">
+        <div class="d-flex justify-content-between align-items-center mb-3 ">
+            <h3>Our Best Kids' Books</h3>
+            <a href="#" class="text-decoration-none fw-semibold">See All</a>
+        </div>
+
+        <div class="horizontal-scroll">
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781536251265_p0_v1%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title text-center">My Beloved: A Mitford Novel</h6>
+                <p class="author text-center">Jan karon</p>
+                <div class="stars">★★★★★</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781665989817_p0_v1%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title align-items-center">Twice (Signed Book)</h6>
+                <p class="author align-items-center">Mitch Albon</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781419782695_p0_v7%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Assiatatn to the Villain </h6>
+                <p class="author">Callie Hart</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9780063468184_p0_v2%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Partypooper</h6>
+                <p class="author">Jeff Kinney</p>
+                <div class="stars">★★★★★</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9798217190829_p0_v1%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Murder at Holly House</h6>
+                <p class="author">Denzil Meyrick</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781538774229_p0_v10%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Brimstone</h6>
+                <p class="author">Callie Hart</p>
+                <div class="stars">★★★★☆</div>
+            </div>
+
+            <div class="book-card">
+                <img src="https://prodimage.images-bn.com/lf?set=key%5Bresolve.pixelRatio%5D,value%5B1%5D&set=key%5Bresolve.width%5D,value%5B300%5D&set=key%5Bresolve.height%5D,value%5B10000%5D&set=key%5Bresolve.imageFit%5D,value%5Bcontainerwidth%5D&set=key%5Bresolve.allowImageUpscaling%5D,value%5B0%5D&set=key%5Bresolve.format%5D,value%5Bwebp%5D&product=path%5B/pimages/9781419782695_p0_v7%5D&call=url%5Bfile:common/decodeProduct.chain%5D"
+                    alt="Book">
+                <h6 class="book-title">Partypooper</h6>
+                <p class="author">Jeff Kinney</p>
+                <div class="stars">★★★★★</div>
+            </div>
+        </div>
+    </section>
+    <section>
+        <img class="signature-img md-bottom-20 mt-bottom-20"
+            src="https://dispatch.barnesandnoble.com/content/dam/ccr/homepage/daily/2025/12/09/1680_SKB_ArchiveofRomance_Dec25.jpg"
+            alt="membership banner">
+        <hr>
+    </section>
+    <section>
+        <div class="horizontal-scroll"></div>
+    </section>
+
+
+    <aside class="alert hp2021 homepage-module-container" role="presentation">
+        <h1 class="message">FIND YOUR PLACE AT B&amp;N'S ONLINE&nbsp;BOOKSTORE</h1><span class="message">Over 5 million
+            books ready to ship, 3.6 million eBooks and 300,000 audiobooks to download right now! Curbside&nbsp;pickup
+            available in&nbsp;most&nbsp;stores!</span>
+    </aside>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="index.js"></script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome | The Generics</title>
+<link href="https://fonts.googleapis.com/css?family=Raleway:300,400,700" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Metal+Mania" rel="stylesheet">
+<style>
+    body, html {
+        height: 100%;
+        margin:0;
+        font-family: "Raleway", sans-serif;
+    }
+
+    .welcome-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 100vh;
+        background: #000 url('/images/header-background.jpg') center/cover;
+        text-align: center;
+        color: #fff;
+        position: relative;
+        padding: 2px;
+    }
+
+    .welcome-title {
+        font-size: 4rem;
+        font-family: "Metal Mania", cursive;
+        animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .loader {
+        border: 5px solid rgba(255,255,255,0.3);
+        border-top: 5px solid #fff;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        animation: spin 0.5s linear infinite;
+        margin-top: 2rem;
+    }
+
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    @keyframes fadeInUp {
+        0% { opacity: 0; transform: translateY(50px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="welcome-wrapper">
+    <h1 class="welcome-title">The Generics</h1>
+    <div class="loader"></div>
+</div>
+
+<script>
+
+    setTimeout(() => {
+        window.location.href = "/index.html"; 
+    }, 2000);
+</script>
+
+</body>
+</html>

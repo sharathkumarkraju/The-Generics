@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Authentication</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    body {
+        background: linear-gradient(135deg, #6dd5fa, #2980b9);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+    }
+    .auth-box { max-width: 420px; width: 100%; }
+    .link-btn { background: none; border: none; color: #0d6efd; cursor: pointer; text-decoration: underline; padding: 0; }
+</style>
+</head>
+<body>
+
+<div class="auth-box">
+    <!-- Single Form Card -->
+    <div class="card p-4 shadow">
+        <h4 class="text-center mb-3" id="formTitle">Login</h4>
+
+        <!-- Name (Signup only) -->
+        <input type="text" id="nameInput" class="form-control mb-3 d-none" placeholder="Full Name">
+
+        <!-- Email -->
+        <input type="email" id="emailInput" class="form-control mb-3" placeholder="Email">
+
+        <!-- Password -->
+        <input type="password" id="passwordInput" class="form-control mb-3" placeholder="Password">
+
+        <!-- Confirm Password (Signup / Reset) -->
+        <input type="password" id="confirmInput" class="form-control mb-3 d-none" placeholder="Confirm Password">
+
+        <!-- Forgot / Reset links -->
+        <div class="text-center mb-3">
+            <button id="forgotBtnLink" class="link-btn d-inline">Forgot Password?</button>
+            <button id="goToLogin" class="link-btn d-none">Back to Login</button>
+        </div>
+
+        <!-- Error message -->
+        <p class="text-danger" id="formError"></p>
+
+        <button id="submitBtn" class="btn btn-primary w-100">Login</button>
+
+        <!-- Switch between login/signup -->
+        <p class="text-center mt-3">
+            <span id="switchText">Don't have an account?</span>
+            <button id="switchBtn" class="link-btn">Sign Up</button>
+        </p>
+    </div>
+</div>
+
+<script>
+const formTitle = document.getElementById("formTitle");
+const nameInput = document.getElementById("nameInput");
+const emailInput = document.getElementById("emailInput");
+const passwordInput = document.getElementById("passwordInput");
+const confirmInput = document.getElementById("confirmInput");
+const formError = document.getElementById("formError");
+const submitBtn = document.getElementById("submitBtn");
+
+const forgotBtnLink = document.getElementById("forgotBtnLink");
+const goToLogin = document.getElementById("goToLogin");
+const switchText = document.getElementById("switchText");
+const switchBtn = document.getElementById("switchBtn");
+
+let currentMode = "login";
+
+function updateForm(mode){
+    currentMode = mode;
+    formError.textContent = "";
+    nameInput.classList.add("d-none");
+    confirmInput.classList.add("d-none");
+    goToLogin.classList.add("d-none");
+
+    if(mode==="login"){
+        formTitle.textContent = "Login";
+        submitBtn.textContent = "Login";
+        switchText.textContent = "Don't have an account?";
+        switchBtn.textContent = "Sign Up";
+        forgotBtnLink.classList.remove("d-none"); // show it in login mode
+    }
+    if(mode==="signup"){
+        formTitle.textContent = "Sign Up";
+        submitBtn.textContent = "Create Account";
+        nameInput.classList.remove("d-none");
+        confirmInput.classList.remove("d-none");
+        switchText.textContent = "Already have an account?";
+        switchBtn.textContent = "Login";
+        forgotBtnLink.classList.add("d-none"); // hide in signup
+    }
+    if(mode==="forgot"){
+        formTitle.textContent = "Forgot Password";
+        submitBtn.textContent = "Send Reset Link";
+        goToLogin.classList.remove("d-none"); // show back to login
+        forgotBtnLink.classList.add("d-none");
+    }
+    if(mode==="reset"){
+        formTitle.textContent = "Reset Password";
+        submitBtn.textContent = "Reset Password";
+        passwordInput.placeholder = "New Password";
+        confirmInput.placeholder = "Confirm Password";
+        confirmInput.classList.remove("d-none");
+        goToLogin.classList.remove("d-none");
+        forgotBtnLink.classList.add("d-none");
+    }
+}
+
+
+
+switchBtn.onclick = ()=>{
+    updateForm(currentMode==="login"?"signup":"login");
+};
+
+
+forgotBtnLink.onclick = ()=> updateForm("forgot");
+goToLogin.onclick = ()=> updateForm("login");
+
+submitBtn.onclick = ()=>{
+    const email = emailInput.value.trim();
+    const pass = passwordInput.value.trim();
+    const name = nameInput.value.trim();
+    const confirm = confirmInput.value.trim();
+    formError.textContent = "";
+
+    if(currentMode==="login"){
+        if(!email || !pass){ formError.textContent="All fields required"; return; }
+        alert("Login Successful!");
+    }
+    if(currentMode==="signup"){
+        if(!name || !email || !pass || !confirm){ formError.textContent="All fields required"; return; }
+        if(pass!==confirm){ formError.textContent="Passwords do not match"; return; }
+        alert("Account Created Successfully!");
+    }
+    if(currentMode==="forgot"){
+        if(!email){ formError.textContent="Enter your email"; return; }
+        alert("Reset link sent to your email!");
+    }
+    if(currentMode==="reset"){
+        if(!pass || !confirm){ formError.textContent="All fields required"; return; }
+        if(pass!==confirm){ formError.textContent="Passwords do not match"; return; }
+        alert("Password Reset Successful!");
+        updateForm("login");
+    }
+};
+
+
+document.addEventListener("keypress", e=>{ if(e.key==="Enter"){ submitBtn.click(); } });
+
+updateForm("login"); 
+</script>
+
+</body>
+</html>

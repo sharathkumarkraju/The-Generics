@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy Ticket | The Generics</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+    body { background-color: #21a9c2; }
+    .step { display: none; background-color: hsl(180, 100%, 99%); padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+    .step.active { display: block; }
+    .btn-step { margin-top: 20px; transition: transform 0.3s, box-shadow 0.3s; }
+    .btn-step:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+    #qrcode { max-width: 100%; margin-top: 10px; }
+    .payment-form { display: none; margin-top: 15px; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+</head>
+<body>
+     <header class="main-header fade-in-header">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#">The Generics</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item"><a class="nav-link nav-link-animate" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-animate" href="store.html">Store</a></li>
+                        <li class="nav-item"><a class="nav-link nav-link-animate" href="about.html">About</a></li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+</header>
+    
+<div class="container my-5 col-12 col-md-8 col-lg-6">
+
+    <h2 class="text-center text-white mb-5">Buy Your Tickets</h2>
+
+    <div class="steps-indication mb-5 text-center">
+        <span id="step1-indicator" class="badge bg-primary me-2">Personal Info</span>
+        <span id="step2-indicator" class="badge bg-secondary me-2">Payment</span>
+        <span id="step3-indicator" class="badge bg-secondary">Confirmation</span>
+    </div>
+
+    <!-- Step 1 -->
+    <div id="step1" class="step active">
+        <form id="personalForm">
+            <div class="mb-3">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="name" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" required>
+            </div>
+            <div class="mb-3">
+                <label for="phone" class="form-label">Phone</label>
+                <input type="tel" class="form-control" id="phone" required>
+            </div>
+            <button type="button" class="btn btn-primary btn-step w-100" id="toStep2">Next</button>
+        </form>
+    </div>
+
+    <!-- Step 2 -->
+    <div id="step2" class="step">
+        <h5>Payment Details</h5>
+        <div class="mb-3">
+            <label for="numPersons" class="form-label">Number of Persons</label>
+            <input type="number" class="form-control" id="numPersons" min="1" value="1" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Select Payment Method</label>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="creditcard" value="Credit Card" required>
+                <label for="creditcard" class="form-check-label">Credit Card</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="debitcard" value="Debit Card">
+                <label for="debitcard" class="form-check-label">Debit Card</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="upi" value="UPI">
+                <label for="upi" class="form-check-label">UPI</label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="wallet" value="Wallet">
+                <label for="wallet" class="form-check-label">Digital Wallet</label>
+            </div>
+        </div>
+
+        <p><strong>Total Amount:</strong> $<span id="totalAmount">100</span></p>
+
+        <div class="d-flex justify-content-between flex-wrap">
+            <button type="button" class="btn btn-secondary btn-step mb-2 w-100 w-sm-auto" id="backStep1">Back</button>
+            <button type="button" class="btn btn-primary btn-step w-100 w-sm-auto" id="toStep3">Next</button>
+        </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div id="step3" class="step">
+        <h5>Confirm Your Booking</h5>
+        <p><strong>Name:</strong> <span id="confirmName"></span></p>
+        <p><strong>Email:</strong> <span id="confirmEmail"></span></p>
+        <p><strong>Phone:</strong> <span id="confirmPhone"></span></p>
+        <p><strong>Number of Persons:</strong> <span id="confirmPersons"></span></p>
+        <p><strong>Payment Method:</strong> <span id="confirmPayment"></span></p>
+        <p><strong>Total Amount:</strong> $<span id="confirmAmount"></span></p>
+
+        <div id="qrcodeContainer" class="mb-3" style="display:none;">
+            <p>Scan this QR code to pay via UPI:</p>
+            <canvas id="qrcode" class="img-fluid"></canvas>
+        </div>
+
+        <div id="cardPaymentForm" class="payment-form">
+            <p>Enter your card details:</p>
+            <input type="text" class="form-control mb-2" placeholder="Card Number">
+            <input type="text" class="form-control mb-2" placeholder="Expiry MM/YY">
+            <input type="text" class="form-control mb-2" placeholder="CVV">
+        </div>
+
+        <div id="walletPayment" class="payment-form">
+            <p>Open your wallet app and pay the amount.</p>
+        </div>
+
+        <div class="d-flex justify-content-between flex-wrap">
+            <button type="button" class="btn btn-secondary btn-step mb-2 w-100 w-sm-auto" id="backStep2">Back</button>
+            <button type="button" class="btn btn-success btn-step w-100 w-sm-auto" id="confirmBooking">Confirm Payment</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+const TICKET_PRICE = 100;
+const step1 = document.getElementById('step1'),
+      step2 = document.getElementById('step2'),
+      step3 = document.getElementById('step3'),
+      step1Indicator = document.getElementById('step1-indicator'),
+      step2Indicator = document.getElementById('step2-indicator'),
+      step3Indicator = document.getElementById('step3-indicator'),
+      toStep2 = document.getElementById('toStep2'),
+      backStep1 = document.getElementById('backStep1'),
+      toStep3 = document.getElementById('toStep3'),
+      backStep2 = document.getElementById('backStep2'),
+      confirmBooking = document.getElementById('confirmBooking'),
+      numPersonsInput = document.getElementById('numPersons'),
+      totalAmountSpan = document.getElementById('totalAmount'),
+      qrcodeContainer = document.getElementById('qrcodeContainer'),
+      qrCanvas = document.getElementById('qrcode'),
+      cardPaymentForm = document.getElementById('cardPaymentForm'),
+      walletPayment = document.getElementById('walletPayment');
+
+numPersonsInput.addEventListener('input',()=> totalAmountSpan.innerText = TICKET_PRICE * (parseInt(numPersonsInput.value)||1));
+
+toStep2.addEventListener('click',()=>{
+    if(!document.getElementById('name').value || !document.getElementById('email').value || !document.getElementById('phone').value){
+        alert('Please fill all personal details.'); return;
+    }
+    step1.classList.remove('active'); step2.classList.add('active');
+    step1Indicator.classList.replace('bg-primary','bg-secondary');
+    step2Indicator.classList.replace('bg-secondary','bg-primary');
+});
+
+backStep1.addEventListener('click',()=>{
+    step2.classList.remove('active'); step1.classList.add('active');
+    step2Indicator.classList.replace('bg-primary','bg-secondary');
+    step1Indicator.classList.replace('bg-secondary','bg-primary');
+});
+
+toStep3.addEventListener('click',()=>{
+    const numPersons = numPersonsInput.value;
+    const payment = document.querySelector('input[name="paymentMethod"]:checked');
+    if(!numPersons || !payment){ alert('Please select number of persons and payment method.'); return; }
+
+    document.getElementById('confirmName').innerText = document.getElementById('name').value;
+    document.getElementById('confirmEmail').innerText = document.getElementById('email').value;
+    document.getElementById('confirmPhone').innerText = document.getElementById('phone').value;
+    document.getElementById('confirmPersons').innerText = numPersons;
+    document.getElementById('confirmPayment').innerText = payment.value;
+    document.getElementById('confirmAmount').innerText = TICKET_PRICE*numPersons;
+
+    qrcodeContainer.style.display=cardPaymentForm.style.display=walletPayment.style.display="none";
+    if(payment.value==="UPI"){ new QRious({element:qrCanvas,size:200,value:"upi://pay?pa=example@upi&pn=TheGenerics&am="+(TICKET_PRICE*numPersons)}); qrcodeContainer.style.display="block";}
+    else if(payment.value==="Credit Card"||payment.value==="Debit Card") cardPaymentForm.style.display="block";
+    else if(payment.value==="Wallet") walletPayment.style.display="block";
+
+    step2.classList.remove('active'); step3.classList.add('active');
+    step2Indicator.classList.replace('bg-primary','bg-secondary');
+    step3Indicator.classList.replace('bg-secondary','bg-primary');
+});
+
+backStep2.addEventListener('click',()=>{
+    step3.classList.remove('active'); step2.classList.add('active');
+    step3Indicator.classList.replace('bg-primary','bg-secondary');
+    step2Indicator.classList.replace('bg-secondary','bg-primary');
+});
+
+confirmBooking.addEventListener('click',()=>{ alert('Payment Successful!.'); location.reload(); });
+</script>
+</body>
+</html>
