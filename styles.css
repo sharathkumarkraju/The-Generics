@@ -11,7 +11,7 @@
 
 * {
     box-sizing: border-box;
-    font-family: Raleway;
+    font-family: Raleway, sans-serif;
     color: #777;
 }
 
@@ -19,13 +19,30 @@ html,
 body {
     margin: 0;
     padding: 0;
+    width: 100%;
     height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
-body{
+body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+footer.main-footer {
+    margin-top: auto;
 }
 
 .nav ul {
@@ -48,8 +65,15 @@ body{
 }
 
 @keyframes navSlide {
-    0% { transform: translateY(-60px); opacity: 0; }
-    100% { transform: translateY(0); opacity: 1; }
+    0% {
+        transform: translateY(-60px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
 
 .nav-link {
@@ -57,7 +81,7 @@ body{
 }
 
 .nav-link:hover {
-    background-color: rgba(255,255,255,0.2);
+    background-color: rgba(255, 255, 255, 0.2);
     color: #00e1ff !important;
 }
 
@@ -67,8 +91,6 @@ body{
     border-radius: 6px;
     padding: 6px 12px;
 }
-
-
 
 .main-nav {
     text-align: right;
@@ -92,15 +114,16 @@ body{
     background-blend-mode: multiply;
     background-size: cover;
     padding-bottom: 30px;
-    transition: all;
     position: relative;
     animation: bgZoom 2s ease-in forwards;
 }
+
 @keyframes bgZoom {
     0% {
         background-size: 120%;
         opacity: 0;
     }
+
     100% {
         background-size: 100%;
         opacity: 1;
@@ -113,7 +136,6 @@ body{
     margin: 0;
     font-size: 4em;
     font-family: "Booter - Zero Zero";
-    font-weight: normal;
     color: white;
 }
 
@@ -121,19 +143,17 @@ body{
     font-size: 8em;
     animation: headerDown 1.3s ease-out forwards;
 }
+
 @keyframes headerDown {
     0% {
         opacity: 0;
         transform: translateY(-40px);
     }
+
     100% {
         opacity: 1;
         transform: translateY(0);
     }
-}
-
-.content-section {
-    margin: 0.5em;
 }
 
 .container {
@@ -142,10 +162,12 @@ body{
     padding: 0 .1em;
 }
 
-.container-section{
-    flex-grow: 1;
-
+.content-section {
+    margin: 2rem 0;
+    padding-top: 0;
+    margin-left: 0;
 }
+
 
 .section-header {
     font-family: "Metal Mania";
@@ -156,35 +178,48 @@ body{
 }
 
 .about-band-image {
-    float: left;
     height: 250px;
     width: 250px;
-    margin-right: 20px;
-    margin-bottom: 10px;
-    margin-left: 0;
+    margin: 0 20px 10px 0;
     border-radius: 50%;
 }
 
+.about-flex {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.about-text {
+    flex: 1;
+}
+
+footer.main-footer {
+    margin-top: auto;
+    padding: 10px 0;
+}
 
 .main-footer {
-
-    background-color: rgba(33, 33, 33, 0.007);
     background-image: url("/images/bg01.jpg");
-    background-blend-mode: multiply;
     background-size: cover;
+    background-blend-mode: multiply;
     color: white;
-    padding: 0;
-    margin-top: auto;
+    padding: 10px 0;
+    margin: 0;
+
 }
 
 .main-footer-container {
     display: flex;
     align-items: center;
+    margin-bottom: 0;
+    padding-bottom: 0;
 }
 
 .main-footer-container ul {
     flex-grow: 1;
     text-align: end;
+    margin-bottom: 0;
 }
 
 
@@ -195,6 +230,14 @@ body{
 .footer-nav img {
     width: 30px;
     height: 30px;
+}
+
+.copyright-container {
+    font-size: 0.9em;
+    text-align: center;
+    padding-left: 1em;
+    margin-bottom: 0;
+    padding-bottom: 0;
 }
 
 .btn-latest-album {
@@ -211,7 +254,7 @@ body{
     text-align: center;
     transition: transform 0.3s, box-shadow 0.3s;
 
-    
+
 }
 
 .btn-latest-album:hover {
@@ -229,8 +272,8 @@ body{
     width: 50px;
     height: 50px;
     padding: 0;
-    background-color: white; 
-    border: 2px solid #2D9CDB; 
+    background-color: white;
+    border: 2px solid #2D9CDB;
     cursor: pointer;
     transition: transform 0.3s, box-shadow 0.3s;
 }
@@ -419,7 +462,7 @@ body{
 .cart-column {
     flex: 1;
     padding: 5px 10px;
-    border-bottom: none; 
+    border-bottom: none;
 }
 
 .cart-item-image {
@@ -443,7 +486,7 @@ body{
 
 
 .cart-items .cart-row {
-    border-bottom: none; 
+    border-bottom: none;
     margin-bottom: 10px;
     padding-bottom: 0;
 }
@@ -489,6 +532,12 @@ body{
     margin-right: 10px;
 }
 
+.cart-items,
+.cart-total {
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
 .cart-total-title {
     font-weight: bold;
     font-size: 1.5em;
@@ -503,14 +552,8 @@ body{
 
 .btn-purchase {
     display: block;
-    margin: 40px auto 80px auto;
+    margin: 30px auto 20px auto;
     font-size: 1.75em;
-}
-
-.copyright-container {
-    font-size: 0.9em;
-    text-align: center;
-    padding-left: 1em;
 }
 
 .fade-in {
@@ -523,30 +566,31 @@ body{
 .topbar {
     position: fixed;
     top: 0;
-    left: 80px;         /* matches collapsed sidebar width */
+    left: 80px;
+    /* matches collapsed sidebar width */
     height: 70px;
     width: calc(100% - 80px);
     background: #ffffff;
     display: flex;
     align-items: center;
     padding: 0 25px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     z-index: 5;
     transition: left 0.3s ease, width 0.3s ease;
 }
 
-/* When sidebar expands */
-.sidebar:hover ~ .topbar {
+
+.sidebar:hover~.topbar {
     left: 260px;
     width: calc(100% - 260px);
 }
 
-/* Content below header */
+
 .content-section {
     margin-left: 100px;
-    padding-top: 100px;   /* space for fixed header */
-}
+    padding-top: 100px;
 
+}
 
 @keyframes fadeZoom {
     to {
@@ -557,8 +601,8 @@ body{
 
 /* artists  */
 .artist-section {
-    background: #00C6E0;     
-    padding: 40px 0 30px 0;  
+    background: #00C6E0;
+    padding: 40px 0 30px 0;
 }
 
 .section-title {
@@ -569,107 +613,222 @@ body{
     margin-bottom: 20px !important;
 }
 
-/* MAIN FIX: put all artists in one line */
 .artists-row {
     display: flex;
-    flex-wrap: nowrap;      
+    flex-wrap: nowrap;
     justify-content: center;
     gap: 10px;
 }
 
-.artist-card  {
-   
+.artist-card {
+
     border-radius: 50%;
-    text-align:center;
+    text-align: center;
     padding: 10px;
     cursor: pointer;
     transition: transform 0.25s ease;
     margin: 10px auto;
     overflow: hidden;
-       
+
 }
 
-.artist-card img  {
-    width: 100px;             
+.artist-card img {
+    width: 100px;
     height: 100px;
-    border-radius:50%; 
-    object-fit: cover;      
-    border: 2px solid #ddd;  
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ddd;
     transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
 .artist-card:hover img {
     transform: scale(1.08);
-    border-color: #870e6f;    
+    border-color: #870e6f;
 }
 
-.artist-card.selected{
+.artist-card.selected {
     border: 3px solid yellow;
-    transform: scle(1.05);
+    transform: scale(1.05);
     width: 120px;
     height: 120px;
-    border-radius:80%;  
-    transition:  transform 0.3s, border 0.3s;
+    border-radius: 80%;
+    transition: transform 0.3s, border 0.3s;
 }
 
-@media (max-width: 480px){
+.about-flex {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.about-band-image {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.about-text {
+    flex: 1;
+}
+
+
+@media (max-width: 480px) {
     .band-name-large {
-        font-size:2.5em;
+        font-size: 2.5em;
     }
 
-    .btn-latest-album{
+    .btn-latest-album {
         font-size: 0.9rem;
-        padding: 8px  16px;
+        padding: 8px 16px;
     }
-    .shop-item-title{
+
+    .shop-item-title {
         font-size: 1.2rem;
     }
-    .about-band-image{
+
+    .about-band-image {
+        margin: 0 auto 15px auto;
         width: 150px;
         height: 150px;
     }
 
-    .card-quantitiy-input{
+    .cart-quantitiy-input {
         width: 35px;
         height: 28px;
     }
+
+    .content-section {
+        margin-left: 0;
+        padding-top: 0;
+    }
+
+}
+
+.about-band-image {
+    margin: 0 auto 15px auto;
+    width: 150px;
+    height: 150px;
+}
+
+.about-text {
+    margin-top: 10px;
+    padding: 0 15px;
 }
 
 
-@media (max-width: 768px){
-    .band-name-large{
+@media (max-width: 768px) {
+    .band-name-large {
         font-size: 3.5rem;
-        .shop-item{
-            flex: 1  1 90%;
-            margin: 10px auto;
-        }
-        .artist-card{
-            width: 80px;
-            height: 100%;
-        }
-        .artist-card img{
-            width: 100%;
-            height: 100%;
-        }
-        .tour-item{
-            width: 100%;
-            margin-bottom: 5px;
-        }
-        .card-quantitiy-input{
-            width: 40px;
-            height: 30px;
-        }
+    }
 
+    .shop-item {
+        flex: 1 1 90%;
+        margin: 10px auto;
+    }
+
+    .artist-card {
+        width: 80px;
+        height: 80px;
+    }
+
+    .artist-card img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .tour-item {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .cart-quantitiy-input {
+        width: 40px;
+        height: 30px;
+    }
+
+    .topbar {
+        position: static;
+        width: 100%;
+        height: auto;
+        left: 0;
+    }
+
+    .content-section {
+        margin-left: 0;
+        padding-top: 20px;
+        padding-bottom: 20px;
+        min-height: calc(100vh - 200px);
+    }
+
+    /* ABOUT section stacks vertically */
+    .about-flex {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .about-text {
+        margin-top: 10px;
+        padding: 0 15px;
+        text-align: center;
+    }
+
+    .about-band-image {
+        margin: 0 auto 15px auto;
+        width: 150px;
+        height: 150px;
+        display: block;
+    }
+
+    /* Artists wrap to fill space */
+    .artist-card {
+        flex: 1 1 40%;
+        max-width: 45%;
+        margin: 10px;
+    }
+
+    .artist-card img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .artists-row {
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 20px;
+        padding: 10px 0;
+    }
+
+    .main-footer .container {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .footer-nav {
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .footer-nav li {
+        display: inline-block;
+        margin: 0 5px;
+    }
+
+    .main-footer h3.band-name {
+        margin-bottom: 10px;
     }
 }
+
 
 
 @media (max-width: 992px) {
-    .band-name-large{
+    .band-name-large {
         font-size: 5em;
     }
-    
-    .about-band-image{
+
+    .about-band-image {
         width: 200px;
         height: 200px;
         float: none;
@@ -677,22 +836,48 @@ body{
         display: block;
     }
 
-    .shop-item{
+    .shop-item {
         flex: 1 1 250px;
         margin: 15px;
     }
-    .tour-row{
+
+    .tour-row {
         flex-direction: column;
         text-align: center;
     }
-    .cart-row{
+
+    .cart-row {
         flex-direction: column;
         align-items: flex-start;
     }
 
-    .cart-item-image{
+    .cart-item-image {
         width: 80px;
         height: 80px;
         margin-bottom: 0
     }
+}
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    /* full screen height */
+}
+
+main {
+    flex: 1;
+    /* pushes footer down */
+}
+
+footer.main-footer {
+    margin-top: auto;
+    /* sticks footer at bottom */
 }
